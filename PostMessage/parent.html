@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <h2>Parent Page</h2>
+  <!-- Button to open popup -->
+  <button onclick="openPopup()">Open Popup</button>
+  <!-- Where we will show the message from the child -->
+  <p id="msg"></p>
+
+  <script>
+    let popupRef; // store reference of popup window
+
+    function openPopup() {
+      // Open a new popup window pointing to child.html
+      // Arguments: URL, windowName, size specs
+      popupRef = window.open("child.html", "popup", "width=400,height=300");
+
+      // Add a listener to receive messages from the child window
+      window.addEventListener("message", (event) => {
+        // event.data contains whatever child sent
+        document.getElementById("msg").textContent =
+          "Message from popup: " + event.data;
+      });
+    }
+  </script>
+</body>
+</html>

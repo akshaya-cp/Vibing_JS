@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <h2>Child Popup</h2>
+  <!-- Button to send message back to parent -->
+  <button onclick="sendMessage()">Send Message to Parent</button>
+
+  <script>
+    function sendMessage() {
+      // window.opener gives reference of the parent page that opened this popup
+      // postMessage(data, targetOrigin)
+      // data = the actual message (string, object, etc.)
+      // targetOrigin = "*" means allow all origins (for demo, safe only here)
+      window.opener.postMessage("Hello from Popup 👋", "*");
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Learning Promise Function</title>
+</head>
+<body>
+  <h2>Employee Loader with Promise Function</h2>
+  <button onclick="loadUser()">Load User</button>
+  <p id="output">Click the button to load the user...</p>
+
+  <script>
+    const Users = ["Akshaya", "Madhav", "Aradhya", "Anubhav", "Aarth"];
+    let counter = 0;
+
+    function fetchUser() {
+      return new Promise((resolve, reject) => {
+        document.getElementById("output").innerText = "Loading...";
+
+        setTimeout(() => {
+          const success = Math.random() > 0.2; // 80% chance to succeed
+          if (success) {
+            const employee = Users[counter];
+            counter = (counter + 1) % Users.length; // cleaner circular counter
+            resolve(`${employee}'s profile is loaded`);
+          } else {
+            reject("❌ Could not load the user's profile");
+          }
+        }, 1000);
+      });
+    }
+
+    function loadUser() {
+      fetchUser()
+        .then((user) => {
+          document.getElementById("output").innerText = `✅ Success: ${user}`;
+        })
+        .catch((error) => {
+          document.getElementById("output").innerText = error; // show error to user
+          console.error("Error loading employee data");
+        })
+        .finally(() => {
+          console.log("✔️ Promise completed");
+        });
+    }
+  </script>
+</body>
+</html>
